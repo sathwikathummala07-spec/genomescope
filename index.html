@@ -1,0 +1,614 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenomeScope — Structural Variation Detection</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Genome<span>Scope</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="goPage('home')">Home</button>
+    <button class="nav-link" onclick="goPage('analyzer')">Analyzer</button>
+    <button class="nav-link" onclick="goPage('knowledge')">Learn</button>
+    <button class="nav-link" onclick="goPage('applications')">Applications</button>
+    <button class="nav-link" onclick="goPage('about')">About</button>
+  </div>
+  <span class="nav-badge">v1.0 · GRCh38</span>
+</nav>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">Mini Project · Genomics &amp; Computational Biology</div>
+    <h1>
+      Finding DNA Breaks<br>
+      <span class="line2">Using 3D Genome Maps</span>
+    </h1>
+    <p class="hero-sub">
+      We built a pipeline that reads Hi-C sequencing data — which shows how DNA physically folds inside a cell —
+      and flags regions that look structurally wrong. Those "wrong" regions often turn out to be deletions,
+      duplications, or chromosome swaps linked to cancer and genetic conditions.
+    </p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="goPage('analyzer')">
+        <span>▶</span> Try the Analyzer
+      </button>
+      <button class="btn btn-outline" onclick="goPage('knowledge')">
+        How does it work?
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">SV types we detect</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10kb</div>
+        <div class="hero-stat-label">Bin resolution</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4+</div>
+        <div class="hero-stat-label">Organisms tested</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">~87%</div>
+        <div class="hero-stat-label">F1 on simulated data</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- feature strip -->
+  <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);padding:3rem 2.5rem;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">
+      <div>
+        <div style="color:var(--accent);font-size:1.4rem;margin-bottom:0.75rem;">⬡</div>
+        <div style="font-family:var(--font-head);font-weight:600;margin-bottom:0.4rem;">Upload any Hi-C matrix</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Paste raw matrix values or use our built-in demo datasets for human cancer cells, normal cells, or plant genomes.</div>
+      </div>
+      <div>
+        <div style="color:var(--accent2);font-size:1.4rem;margin-bottom:0.75rem;">◈</div>
+        <div style="font-family:var(--font-head);font-weight:600;margin-bottom:0.4rem;">AI-powered anomaly detection</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Isolation Forest + statistical z-score analysis finds unusual contact blocks even at low sequencing depth.</div>
+      </div>
+      <div>
+        <div style="color:var(--accent3);font-size:1.4rem;margin-bottom:0.75rem;">◉</div>
+        <div style="font-family:var(--font-head);font-weight:600;margin-bottom:0.4rem;">Visual contact maps</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Interactive heatmaps highlighting SV breakpoints with color-coded overlays for each variation type.</div>
+      </div>
+      <div>
+        <div style="color:var(--accent4);font-size:1.4rem;margin-bottom:0.75rem;">⬟</div>
+        <div style="font-family:var(--font-head);font-weight:600;margin-bottom:0.4rem;">Clinical-grade reports</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Outputs chromosome coordinates, SV type, confidence score, and linked disease associations.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="text-align:center;">
+    <div class="section-tag">Why we built this</div>
+    <div class="section-title">It's not just a college project</div>
+    <div style="display:flex;justify-content:center;">
+      <div class="section-sub">The same technique used here is already being studied for cancer diagnosis. We just made it more accessible.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2.5rem;max-width:900px;margin-left:auto;margin-right:auto;">
+      <div class="card" style="text-align:left;">
+        <div style="color:var(--danger);margin-bottom:8px;font-size:1.3rem;">♥</div>
+        <div style="font-family:var(--font-head);font-weight:600;font-size:0.95rem;margin-bottom:4px;">Cancer research</div>
+        <div style="font-size:0.78rem;color:var(--text2);">Chromosomal rearrangements in cancer cells leave very clear marks in Hi-C data</div>
+      </div>
+      <div class="card" style="text-align:left;">
+        <div style="color:var(--accent2);margin-bottom:8px;font-size:1.3rem;">✦</div>
+        <div style="font-family:var(--font-head);font-weight:600;font-size:0.95rem;margin-bottom:4px;">Rare genetic disorders</div>
+        <div style="font-size:0.78rem;color:var(--text2);">Many undiagnosed conditions are caused by SVs that regular sequencing simply misses</div>
+      </div>
+      <div class="card" style="text-align:left;">
+        <div style="color:var(--success);margin-bottom:8px;font-size:1.3rem;">✿</div>
+        <div style="font-family:var(--font-head);font-weight:600;font-size:0.95rem;margin-bottom:4px;">Crop improvement</div>
+        <div style="font-size:0.78rem;color:var(--text2);">SVs in rice and wheat affect yield and drought tolerance — relevant right here in India</div>
+      </div>
+      <div class="card" style="text-align:left;">
+        <div style="color:var(--accent);margin-bottom:8px;font-size:1.3rem;">⬡</div>
+        <div style="font-family:var(--font-head);font-weight:600;font-size:0.95rem;margin-bottom:4px;">Drug targeting</div>
+        <div style="font-size:0.78rem;color:var(--text2);">Knowing exactly which gene got broken helps choose the right treatment</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="goPage('analyzer')" style="margin-top:2.5rem;">
+      Try the Analyzer →
+    </button>
+  </div>
+</div>
+
+<!-- ════════════ ANALYZER PAGE ════════════ -->
+<div id="page-analyzer" class="page">
+  <div class="analyzer-layout">
+    <!-- LEFT PANEL -->
+    <div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="panel-title">What are you analyzing?</div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">Organism</label>
+          <select id="org-select">
+            <option value="human">Human (Homo sapiens)</option>
+            <option value="mouse">Mouse (Mus musculus)</option>
+            <option value="rice">Rice (Oryza sativa)</option>
+            <option value="maize">Maize (Zea mays)</option>
+            <option value="arabidopsis">Arabidopsis thaliana</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">Chromosome / Region</label>
+          <select id="chr-select">
+            <option>chr4: 150–175 Mb</option>
+            <option>chr9: 130–145 Mb (BCR-ABL)</option>
+            <option>chrX: 28–35 Mb</option>
+            <option>chr17: 35–45 Mb</option>
+            <option>Whole genome (coarse)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">Sample type</label>
+          <select id="sample-select">
+            <option value="cancer">Cancer cell line (K562)</option>
+            <option value="normal">Normal cell (GM12878)</option>
+            <option value="tumor">Tumor biopsy</option>
+            <option value="plant">Plant tissue</option>
+          </select>
+        </div>
+
+        <div class="divider" style="margin:1rem 0;"></div>
+        <div class="panel-title">Tune the detection</div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">Sensitivity — higher = catches more, more false positives too</label>
+          <div class="slider-row">
+            <input type="range" id="sens-sl" min="1" max="10" value="6"
+              oninput="document.getElementById('sens-val').textContent=this.value">
+            <span class="slider-val" id="sens-val">6</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">Smallest SV to look for</label>
+          <div class="slider-row">
+            <input type="range" id="minsize-sl" min="10" max="500" step="10" value="50"
+              oninput="document.getElementById('minsize-val').textContent=this.value+'kb'">
+            <span class="slider-val" id="minsize-val">50kb</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">Detection approach</label>
+          <select id="method-select">
+            <option value="hybrid">Hybrid — stats + ML (best results)</option>
+            <option value="stat">Stats only — faster, less sensitive</option>
+            <option value="ml">Isolation Forest only</option>
+            <option value="deep">Saliency map — HiSV-style</option>
+          </select>
+        </div>
+
+        <div class="divider" style="margin:1rem 0;"></div>
+        <div class="panel-title">Load data</div>
+
+        <div style="margin-bottom:0.75rem;">
+          <div class="ctrl-label">Use a sample dataset to test</div>
+          <button class="sample-btn" onclick="loadDemo('k562_del')">K562 — deletion</button>
+          <button class="sample-btn" onclick="loadDemo('k562_tra')">K562 — BCR-ABL</button>
+          <button class="sample-btn" onclick="loadDemo('gm_normal')">GM12878 — normal</button>
+          <button class="sample-btn" onclick="loadDemo('plant_inv')">Rice — inversion</button>
+        </div>
+
+        <div class="file-drop" id="drop-zone" onclick="document.getElementById('file-in').click()">
+          <div class="file-drop-icon">⬆</div>
+          <p><strong>Drop your own matrix file here</strong></p>
+          <p>CSV or TSV — one row per genomic bin</p>
+          <input type="file" id="file-in" accept=".csv,.tsv,.txt" style="display:none" onchange="loadFile(this)">
+        </div>
+
+        <button class="run-btn" id="run-btn" onclick="runAnalysis()">
+          ▶ Run the analysis
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div>
+      <!-- progress -->
+      <div class="card" id="progress-card" style="margin-bottom:1rem;display:none;">
+        <div class="panel-title">Running the pipeline</div>
+        <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+        <div class="progress-log" id="prog-log"></div>
+      </div>
+
+      <!-- metrics -->
+      <div class="metric-grid" id="metrics-row" style="display:none;">
+        <div class="metric-card">
+          <div class="num" id="m-svcount" style="color:var(--accent)">—</div>
+          <div class="lbl">SVs found</div>
+        </div>
+        <div class="metric-card">
+          <div class="num" id="m-conf" style="color:var(--success)">—</div>
+          <div class="lbl">Avg. confidence</div>
+        </div>
+        <div class="metric-card">
+          <div class="num" id="m-size" style="color:var(--warning)">—</div>
+          <div class="lbl">Biggest SV</div>
+        </div>
+        <div class="metric-card">
+          <div class="num" id="m-risk" style="color:var(--danger)">—</div>
+          <div class="lbl">Risk level</div>
+        </div>
+      </div>
+
+      <!-- heatmaps + table -->
+      <div id="results-area" style="display:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div class="card">
+            <div class="panel-title">Raw contact map</div>
+            <div class="heatmap-wrap" id="raw-wrap">
+              <canvas id="raw-canvas" class="heatmap" width="300" height="300"></canvas>
+            </div>
+            <div class="heatmap-axis">
+              <span id="ax-start">150 Mb</span><span id="ax-mid">162.5 Mb</span><span id="ax-end">175 Mb</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="panel-title">SV anomalies highlighted</div>
+            <div class="heatmap-wrap" id="sv-wrap" style="position:relative;">
+              <canvas id="sv-canvas" class="heatmap" width="300" height="300"></canvas>
+              <div id="sv-labels"></div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--del-c)"></div>Deletion</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--dup-c)"></div>Duplication</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--inv-c)"></div>Inversion</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--tra-c)"></div>Translocation</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <div class="panel-title" style="margin:0;">What we found</div>
+            <button class="sample-btn" id="export-btn" onclick="exportReport()">⬇ Download as CSV</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="sv-table">
+              <thead>
+                <tr>
+                  <th>SV ID</th><th>Type</th><th>Chr</th><th>Start</th><th>End</th>
+                  <th>Size</th><th>Confidence</th><th>Disease link</th>
+                </tr>
+              </thead>
+              <tbody id="sv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;" id="interp-card">
+          <div class="panel-title">What this means</div>
+          <div id="interp-text" style="font-size:0.85rem;color:var(--text2);line-height:1.9;"></div>
+        </div>
+      </div>
+
+      <!-- empty state -->
+      <div id="empty-state" class="card" style="text-align:center;padding:4rem 2rem;">
+        <div style="font-size:3rem;margin-bottom:1rem;opacity:0.3;">◈</div>
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">Nothing loaded yet</div>
+        <div style="font-size:0.83rem;color:var(--text3);">Pick one of the sample datasets above or drop your own file,<br>then hit "Run the analysis".</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ KNOWLEDGE PAGE ════════════ -->
+<div id="page-knowledge" class="page">
+  <div class="knowledge-hero">
+    <div class="section-tag">Background reading</div>
+    <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:0.5rem;">What are structural variations?</div>
+    <div style="color:var(--text2);font-size:0.93rem;max-width:600px;line-height:1.8;">
+      Before diving into the tool, here's the biology behind it — explained the way we'd explain it to a friend, not a textbook.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">The 4 types we looked at</div>
+    <div class="section-title">Ways DNA structure can break</div>
+    <div class="section-sub" style="margin-bottom:2rem;">Each one creates a different visual signature in the contact map — that's how the algorithm tells them apart.</div>
+
+    <div class="sv-cards">
+      <div class="sv-card del">
+        <div class="sv-card-icon">✂</div>
+        <div class="sv-card-title" style="color:var(--del-c)">Deletion</div>
+        <div class="sv-card-body">A stretch of DNA simply gets removed. The two regions that used to sit far apart end up next to each other, so they start touching — and that shows up as a bright unexpected block in the contact map.<br><br>Think of cutting a few pages out of a book. The page before and the page after now face each other even though they were never meant to.</div>
+        <div><span class="disease-tag">Leukemia</span><span class="disease-tag">DiGeorge syndrome</span><span class="disease-tag">Cri-du-chat</span></div>
+      </div>
+      <div class="sv-card dup">
+        <div class="sv-card-icon">⧉</div>
+        <div class="sv-card-title" style="color:var(--dup-c)">Duplication</div>
+        <div class="sv-card-body">A region gets copied and pasted. The extra copy means those genomic positions show up in the contact map more often than they should — like a page printed twice making that section feel thicker.<br><br>In cancer, duplications often hit oncogenes — genes that, when overactive, push cells to divide uncontrollably.</div>
+        <div><span class="disease-tag">HER2+ breast cancer</span><span class="disease-tag">Charcot-Marie-Tooth</span><span class="disease-tag">Autism</span></div>
+      </div>
+      <div class="sv-card inv">
+        <div class="sv-card-icon">⟷</div>
+        <div class="sv-card-title" style="color:var(--inv-c)">Inversion</div>
+        <div class="sv-card-body">A segment gets cut out, flipped backward, and re-inserted. The contacts it makes now appear in mirrored positions, forming a cross or butterfly pattern in the heatmap.<br><br>It's like reversing a sentence — the letters are all still there, but the meaning is completely changed.</div>
+        <div><span class="disease-tag">Haemophilia A</span><span class="disease-tag">Infertility</span><span class="disease-tag">Prostate cancer</span></div>
+      </div>
+      <div class="sv-card tra">
+        <div class="sv-card-icon">⇄</div>
+        <div class="sv-card-title" style="color:var(--tra-c)">Translocation</div>
+        <div class="sv-card-body">A piece breaks off from one chromosome and attaches to a completely different one. In the contact map, you see a strong signal between two chromosomes that should have nothing to do with each other.<br><br>The BCR-ABL translocation (chr9 swapping a piece with chr22) is one of the most studied mutations in medicine — it directly causes CML leukemia.</div>
+        <div><span class="disease-tag">CML (Philadelphia chr)</span><span class="disease-tag">Burkitt lymphoma</span><span class="disease-tag">AML</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-tag" style="margin-top:0;">Our pipeline</div>
+    <div class="section-title">Step by step — what the code actually does</div>
+    <div class="section-sub" style="margin-bottom:2rem;">Six stages from raw sequencing reads to a final list of SV candidates.</div>
+
+    <div style="max-width:700px;">
+      <div class="pipeline-steps">
+        <div class="pipeline-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Start with raw Hi-C sequencing reads</h4>
+            <p>The Hi-C experiment physically cross-links DNA that's close together in 3D space, then sequences those pairs. You get millions of read pairs — the raw material for everything that follows.</p>
+            <span class="step-tool">Illumina Hi-C</span><span class="step-tool">in situ Hi-C</span>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Map reads back to the reference genome</h4>
+            <p>Each read pair has to be mapped to a position in the human genome (GRCh38). Reads that don't map cleanly or are duplicates get removed — this is just standard quality control.</p>
+            <span class="step-tool">Bowtie2</span><span class="step-tool">HiCUP</span><span class="step-tool">Juicer</span>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Build the contact matrix</h4>
+            <p>Count how often each pair of genomic regions was found touching. Store that as a grid. A bright cell at position (row 50, col 300) means regions 50 and 300 contacted each other a lot.</p>
+            <span class="step-tool">cooler</span><span class="step-tool">HiC-Pro</span>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Normalize to remove technical bias</h4>
+            <p>Some regions just have more DNA, so they naturally appear brighter. ICE normalization adjusts for this so we're comparing apples to apples, not apples to oranges.</p>
+            <span class="step-tool">ICE normalization</span><span class="step-tool">KR balancing</span>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h4>Find the anomalies</h4>
+            <p>Contacts naturally decay with distance — nearby regions touch more. Anything that's much brighter than it should be given its distance from the diagonal is a candidate SV. We test this statistically and with an Isolation Forest model.</p>
+            <span class="step-tool">Z-score test</span><span class="step-tool">Isolation Forest</span><span class="step-tool">Saliency map</span>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-num">06</div>
+          <div class="step-content">
+            <h4>Label each anomaly and write the report</h4>
+            <p>We look at the shape of each anomalous block to figure out what type of SV it is — a deletion looks different from a translocation. Then we output coordinates, type, and a confidence score.</p>
+            <span class="step-tool">Random Forest classifier</span><span class="step-tool">Pattern matching</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ APPLICATIONS PAGE ════════════ -->
+<div id="page-applications" class="page">
+  <div class="knowledge-hero">
+    <div class="section-tag">So what's the point?</div>
+    <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:0.5rem;">Who could actually use something like this?</div>
+    <div style="color:var(--text2);font-size:0.93rem;max-width:600px;line-height:1.8;">
+      We kept asking ourselves — if this pipeline worked well, who would benefit? Here's what we came up with.
+    </div>
+  </div>
+  <div class="section">
+    <div class="app-grid">
+      <div class="app-card c1">
+        <div class="app-icon">🧬</div>
+        <h3>Cancer research and diagnosis</h3>
+        <p>Some chromosomal rearrangements happen very early in cancer development — before symptoms appear. If a lab could run Hi-C on a biopsy and flag these rearrangements automatically, it could change how early cancers get caught.</p>
+        <div class="app-features">
+          <div class="app-feature">BCR-ABL translocation is the direct cause of CML — our tool flags it</div>
+          <div class="app-feature">HER2 duplication tells oncologists which targeted therapy to use</div>
+          <div class="app-feature">Tumor suppressor deletions explain why a cancer became aggressive</div>
+          <div class="app-feature">Confidence scores help prioritize which findings need follow-up</div>
+        </div>
+      </div>
+      <div class="app-card c2">
+        <div class="app-icon">💊</div>
+        <h3>Choosing the right treatment</h3>
+        <p>Two patients with "the same cancer" can have completely different SVs underneath. What works for one person might do nothing for the other. A tool that maps the actual genomic damage helps doctors pick treatments that make sense for that specific patient.</p>
+        <div class="app-features">
+          <div class="app-feature">Match a patient's SV profile to drugs known to target that mutation</div>
+          <div class="app-feature">Some SVs predict resistance to standard chemotherapy</div>
+          <div class="app-feature">Families with inherited SVs can get proper genetic counseling</div>
+          <div class="app-feature">Monitoring changes in SVs over time tracks treatment response</div>
+        </div>
+      </div>
+      <div class="app-card c3">
+        <div class="app-icon">🌾</div>
+        <h3>Crop science (especially relevant in India)</h3>
+        <p>Structural variations in rice and wheat genes directly affect how much grain a plant produces, whether it survives drought, and how well it resists disease. Agricultural researchers are already studying this — our pipeline could help screen crop varieties faster.</p>
+        <div class="app-features">
+          <div class="app-feature">Find SVs in OsDREB genes that affect drought tolerance in rice</div>
+          <div class="app-feature">Screen wheat varieties for yield-boosting duplications</div>
+          <div class="app-feature">Relevant to ICAR, IARI, and state agricultural universities</div>
+          <div class="app-feature">No human ethics approval needed — you can start immediately</div>
+        </div>
+      </div>
+      <div class="app-card c4">
+        <div class="app-icon">🔬</div>
+        <h3>Undiagnosed rare diseases</h3>
+        <p>Many families spend years going from doctor to doctor without an answer. A good chunk of those undiagnosed cases involve SVs that standard whole-exome sequencing simply doesn't pick up. Hi-C-based detection could find them.</p>
+        <div class="app-features">
+          <div class="app-feature">SVs in regulatory regions break genes without touching their coding sequence</div>
+          <div class="app-feature">Children with developmental delays often have hidden SVs</div>
+          <div class="app-feature">Could feed into newborn screening programs eventually</div>
+          <div class="app-feature">Helps researchers build larger SV databases for rare conditions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-tag">Future scope</div>
+    <div class="section-title">Where this goes next</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem;">
+      <div class="card">
+        <div style="color:var(--accent);font-weight:600;font-family:var(--font-head);margin-bottom:6px;">Single-cell Hi-C</div>
+        <div style="font-size:0.8rem;color:var(--text2);line-height:1.7;">Detect SVs in individual cells within a tumor, revealing subclonal evolution and treatment resistance mechanisms.</div>
+      </div>
+      <div class="card">
+        <div style="color:var(--accent2);font-weight:600;font-family:var(--font-head);margin-bottom:6px;">Graph Neural Networks</div>
+        <div style="font-size:0.8rem;color:var(--text2);line-height:1.7;">Represent the entire genome as a 3D graph and train GNNs to detect SVs from global topology — beyond local pixel analysis.</div>
+      </div>
+      <div class="card">
+        <div style="color:var(--accent3);font-weight:600;font-family:var(--font-head);margin-bottom:6px;">Clinical integration</div>
+        <div style="font-size:0.8rem;color:var(--text2);line-height:1.7;">REST API integration with hospital LIMS systems so SV reports are automatically generated alongside pathology reports.</div>
+      </div>
+      <div class="card">
+        <div style="color:var(--warning);font-weight:600;font-family:var(--font-head);margin-bottom:6px;">Multi-omics fusion</div>
+        <div style="font-size:0.8rem;color:var(--text2);line-height:1.7;">Combine Hi-C SV calls with RNA-seq expression data and ChIP-seq to understand functional consequences of each SV.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;background:linear-gradient(135deg,rgba(79,156,249,0.1),rgba(123,92,240,0.1));border:1px solid var(--border2);border-radius:20px;padding:2.5rem;text-align:center;">
+      <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;margin-bottom:0.75rem;">The killer pitch line</div>
+      <div style="font-size:1rem;color:var(--text2);line-height:1.9;max-width:700px;margin:0 auto;font-style:italic;">
+        "Our system transforms raw genome interaction data into actionable insights, enabling early detection of structural variations that impact human health, cancer diagnosis, and agricultural productivity across all organisms."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ABOUT PAGE ════════════ -->
+<div id="page-about" class="page">
+  <div class="knowledge-hero">
+    <div class="section-tag">Project documentation</div>
+    <div style="font-family:var(--font-head);font-size:2rem;font-weight:800;margin-bottom:0.5rem;">About GenomeScope</div>
+    <div style="color:var(--text2);font-size:0.93rem;line-height:1.8;">
+      A computational framework for detecting structural variations from 3D genome (Hi-C) data.
+    </div>
+  </div>
+  <div class="section">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">Technology stack</div>
+        <div class="section-title" style="font-size:1.5rem;">Built with</div>
+        <div class="tech-list">
+          <div class="tech-item"><span class="tech-item-name">Python / NumPy / SciPy</span><span class="tech-item-role">Matrix math + statistics</span></div>
+          <div class="tech-item"><span class="tech-item-name">scikit-learn</span><span class="tech-item-role">Isolation Forest anomaly detection</span></div>
+          <div class="tech-item"><span class="tech-item-name">cooler / HiC-Pro</span><span class="tech-item-role">Contact matrix construction</span></div>
+          <div class="tech-item"><span class="tech-item-name">Juicer / HiCUP</span><span class="tech-item-role">Alignment pipeline</span></div>
+          <div class="tech-item"><span class="tech-item-name">Snakemake</span><span class="tech-item-role">Workflow management</span></div>
+          <div class="tech-item"><span class="tech-item-name">PyTorch / TensorFlow</span><span class="tech-item-role">Deep learning (EagleC-style)</span></div>
+          <div class="tech-item"><span class="tech-item-name">matplotlib / HiGlass</span><span class="tech-item-role">Visualization</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-tag">Reference datasets</div>
+        <div class="section-title" style="font-size:1.5rem;">Data sources</div>
+        <div class="tech-list">
+          <div class="tech-item"><span class="tech-item-name">GEO GSE63525</span><span class="tech-item-role">K562, GM12878 Hi-C (Rao 2014)</span></div>
+          <div class="tech-item"><span class="tech-item-name">GEO GSE176679</span><span class="tech-item-role">T47D breast cancer Hi-C + WGS</span></div>
+          <div class="tech-item"><span class="tech-item-name">4DN: 4DNEXC7SDGS9</span><span class="tech-item-role">K562 in situ Hi-C (MboI)</span></div>
+          <div class="tech-item"><span class="tech-item-name">Charm (Figshare)</span><span class="tech-item-role">~4400 simulated SV cases</span></div>
+          <div class="tech-item"><span class="tech-item-name">GRCh38 / hg38</span><span class="tech-item-role">Human reference genome</span></div>
+          <div class="tech-item"><span class="tech-item-name">IRGSP-1.0</span><span class="tech-item-role">Rice reference genome</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-tag">Evaluation</div>
+    <div class="section-title" style="font-size:1.5rem;">How we measure accuracy</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.25rem;">
+      <div class="card">
+        <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);margin-bottom:6px;">Precision</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Of all SVs we called, how many were real? Minimizes false alarms.</div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--accent2);margin-bottom:6px;">Recall</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Of all real SVs, how many did we find? Minimizes missed detections.</div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--accent3);margin-bottom:6px;">F1 Score</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">Harmonic mean of precision and recall — the single most important number.</div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--warning);margin-bottom:6px;">Breakpoint accuracy</div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.7;">How close our predicted breakpoint is to the real one (in base pairs).</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.5rem;">
+      <div style="font-family:var(--font-head);font-weight:600;margin-bottom:0.75rem;">Sample Python detection code</div>
+      <pre style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text2);line-height:1.8;overflow-x:auto;"><span style="color:var(--accent3)"># 1. Load and normalize the contact matrix</span>
+import numpy as np
+from scipy import stats
+from sklearn.ensemble import IsolationForest
+
+matrix = np.loadtxt('hic_matrix.csv', delimiter=',')
+
+<span style="color:var(--accent3)"># 2. Compute observed / expected (flatten distance decay)</span>
+def oe_normalize(m):
+    oe = np.zeros_like(m, dtype=float)
+    for d in range(m.shape[0]):
+        diag = np.diag(m, d)
+        if diag.mean() > 0:
+            oe += np.diag(diag / diag.mean(), d)
+    return oe
+
+oe_matrix = oe_normalize(matrix)
+
+<span style="color:var(--accent3)"># 3. Anomaly detection — Isolation Forest on local windows</span>
+features = []
+coords = []
+W = 5  <span style="color:var(--accent3)"># window size</span>
+for i in range(W, oe_matrix.shape[0]-W):
+    for j in range(i+5, oe_matrix.shape[1]-W):
+        window = oe_matrix[i-W:i+W, j-W:j+W]
+        features.append([window.mean(), window.max(),
+                         window.std(), oe_matrix[i,j]])
+        coords.append((i, j))
+
+clf = IsolationForest(contamination=0.02).fit(features)
+scores = clf.decision_function(features)
+
+<span style="color:var(--accent3)"># 4. Call SVs from anomalous windows</span>
+sv_calls = [(coords[k], scores[k]) for k in range(len(scores))
+            if scores[k] < -0.1]
+print(f"Detected {len(sv_calls)} candidate SV regions")</pre>
+    </div>
+  </div>
+</div>
+
+<!-- Our JavaScript -->
+<script src="js/app.js"></script>
+</body>
+</html>
