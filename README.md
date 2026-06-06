@@ -2,6 +2,8 @@
 ### Structural Variation Detection from 3D Genome (Hi-C) Data
 **Mini Project — Computational Biology / Genomics**
 
+[Live Demo](https://sathwikathummala07-spec.github.io/genomescope/)
+
 ---
 
 ## What this project does
@@ -182,4 +184,5 @@ For real Hi-C data, export a region from:
 ---
 
 *Project by: [Your name(s)] | [College name] | [Year]*
+
 
